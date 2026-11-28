@@ -15,25 +15,23 @@ class ItemCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(12),
       child: InkWell(
         onTap: () {
-        // Memunculkan SnackBar
-        ScaffoldMessenger.of(context).hideCurrentSnackBar();
+          // Memunculkan SnackBar
+          ScaffoldMessenger.of(context).hideCurrentSnackBar();
 
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text("Kamu telah menekan tombol ${item.name}!"),
-          ),
-        );
-
-        // Navigasi ke halaman Experience
-        if (item.name == "Tambah Pengalaman") {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => const ExperienceFormPage(),
-            ),
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text("Kamu telah menekan tombol ${item.name}!")),
           );
-        }
-      },
+
+          // Navigasi ke halaman Experience
+          if (item.name == "Tambah Pengalaman") {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const ExperienceFormPage(),
+              ),
+            );
+          }
+        },
 
         child: Container(
           padding: const EdgeInsets.all(8),
@@ -56,5 +54,3 @@ class ItemCard extends StatelessWidget {
     );
   }
 }
-
-

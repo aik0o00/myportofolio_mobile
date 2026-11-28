@@ -1,49 +1,47 @@
-
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
 import 'package:myportofolio_mobile/screens/skills_page.dart';
 import 'package:myportofolio_mobile/screens/experience_form.dart';
-import 'package:myportofolio_mobile/screens/login_page.dart';
-import 'package:myportofolio_mobile/services/api_service.dart';
+import 'package:myportofolio_mobile/services/auth_state.dart';
+import 'package:myportofolio_mobile/widgets/auth_guard.dart';
 import 'package:myportofolio_mobile/widgets/left_drawer.dart';
 
 class MyHomePage extends StatelessWidget {
-  MyHomePage({super.key});
+  const MyHomePage({super.key});
 
   final String npm = "2506617140";
   final String nama = "Aiko Zahwa";
   final String kelas = "PBP C";
 
-  final List<ItemHomepage> items = [
-    ItemHomepage("Education", Icons.school, Colors.blue),
-    ItemHomepage("Skills", Icons.code, Colors.green),
-    ItemHomepage("Experience", Icons.work, Colors.orange),
-    ItemHomepage("Logout", Icons.logout, Colors.red),
-  ];
-
   Future<void> handleLogout(BuildContext context) async {
-    await ApiService.logout();
+    await context.read<AuthState>().logout();
 
     if (!context.mounted) return;
 
-    Navigator.pushAndRemoveUntil(
-      context,
-      MaterialPageRoute(
-        builder: (context) => const LoginPage(),
-      ),
-      (route) => false,
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Logout berhasil!')));
   }
 
   @override
   Widget build(BuildContext context) {
+    final isLoggedIn = context.watch<AuthState>().isLoggedIn;
+
+    final List<ItemHomepage> items = [
+      ItemHomepage("Education", Icons.school, Colors.blue),
+      ItemHomepage("Skills", Icons.code, Colors.green),
+      ItemHomepage("Experience", Icons.work, Colors.orange),
+      if (isLoggedIn)
+        ItemHomepage("Logout", Icons.logout, Colors.red)
+      else
+        ItemHomepage("Login", Icons.login, Colors.indigo),
+    ];
+
     return Scaffold(
       appBar: AppBar(
         title: const Text(
           'MyPortfolio',
-          style: TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.bold,
-          ),
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
         ),
         backgroundColor: Theme.of(context).colorScheme.primary,
         iconTheme: const IconThemeData(color: Colors.white),
@@ -68,10 +66,7 @@ class MyHomePage extends StatelessWidget {
                 padding: EdgeInsets.only(top: 16),
                 child: Text(
                   'Selamat datang di MyPortfolio Mobile!',
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 18,
-                  ),
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
                 ),
               ),
               GridView.count(
@@ -85,7 +80,7 @@ class MyHomePage extends StatelessWidget {
                 children: items.map((item) {
                   return ItemCard(
                     item,
-                    onTap: () {
+                    onTap: () async {
                       if (item.name == "Skills") {
                         Navigator.push(
                           context,
@@ -94,15 +89,20 @@ class MyHomePage extends StatelessWidget {
                           ),
                         );
                       } else if (item.name == "Experience") {
+                        final loggedIn = await ensureLoggedIn(context);
+
+                        if (!context.mounted || !loggedIn) return;
+
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) =>
-                                const ExperienceFormPage(),
+                            builder: (context) => const ExperienceFormPage(),
                           ),
                         );
                       } else if (item.name == "Logout") {
-                        handleLogout(context);
+                        await handleLogout(context);
+                      } else if (item.name == "Login") {
+                        await ensureLoggedIn(context);
                       } else {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
@@ -128,11 +128,7 @@ class InfoCard extends StatelessWidget {
   final String title;
   final String content;
 
-  const InfoCard({
-    super.key,
-    required this.title,
-    required this.content,
-  });
+  const InfoCard({super.key, required this.title, required this.content});
 
   @override
   Widget build(BuildContext context) {
@@ -143,10 +139,7 @@ class InfoCard extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            Text(
-              title,
-              style: const TextStyle(fontWeight: FontWeight.bold),
-            ),
+            Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
             Text(content),
           ],
@@ -168,11 +161,7 @@ class ItemCard extends StatelessWidget {
   final ItemHomepage item;
   final VoidCallback onTap;
 
-  const ItemCard(
-    this.item, {
-    super.key,
-    required this.onTap,
-  });
+  const ItemCard(this.item, {super.key, required this.onTap});
 
   @override
   Widget build(BuildContext context) {

@@ -1,5 +1,5 @@
-
 import 'package:flutter/material.dart';
+
 import '../widgets/left_drawer.dart';
 
 class ExperienceFormPage extends StatefulWidget {
@@ -31,9 +31,7 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Center(
-          child: Text('Add Experience Form'),
-        ),
+        title: const Center(child: Text('Add Experience Form')),
         backgroundColor: Colors.indigo,
         foregroundColor: Colors.white,
       ),
@@ -171,8 +169,7 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
                   padding: const EdgeInsets.all(8.0),
                   child: ElevatedButton(
                     style: ButtonStyle(
-                      backgroundColor:
-                          WidgetStateProperty.all(Colors.indigo),
+                      backgroundColor: WidgetStateProperty.all(Colors.indigo),
                     ),
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {
@@ -185,24 +182,13 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
                               ),
                               content: SingleChildScrollView(
                                 child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(
-                                      'Nama Pengalaman: $_experienceName',
-                                    ),
-                                    Text(
-                                      'Deskripsi: $_description',
-                                    ),
-                                    Text(
-                                      'Jenis: $_experienceType',
-                                    ),
-                                    Text(
-                                      'Posisi: $_role',
-                                    ),
-                                    Text(
-                                      'Periode: $_period',
-                                    ),
+                                    Text('Nama Pengalaman: $_experienceName'),
+                                    Text('Deskripsi: $_description'),
+                                    Text('Jenis: $_experienceType'),
+                                    Text('Posisi: $_role'),
+                                    Text('Periode: $_period'),
                                   ],
                                 ),
                               ),

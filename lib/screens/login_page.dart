@@ -1,6 +1,8 @@
-
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
 import 'package:myportofolio_mobile/services/api_service.dart';
+import 'package:myportofolio_mobile/providers/skill_provider.dart';
 import 'package:myportofolio_mobile/screens/menu.dart';
 
 class LoginPage extends StatefulWidget {
@@ -27,26 +29,24 @@ class _LoginPageState extends State<LoginPage> {
 
       if (!mounted) return;
 
-      if (success) {
+      if (success && ApiService.token != null) {
+        // Mengirim token login ke SkillProvider.
+        context.read<SkillProvider>().setToken(ApiService.token!);
+
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(
-            builder: (context) => MyHomePage(),
-          ),
+          MaterialPageRoute(builder: (context) => MyHomePage()),
         );
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Username atau password salah!'),
-          ),
+          const SnackBar(content: Text('Username atau password salah!')),
         );
       }
     } catch (e) {
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Login gagal: $e')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Login gagal: $e')));
     } finally {
       if (mounted) {
         setState(() => isLoading = false);
@@ -74,13 +74,8 @@ class _LoginPageState extends State<LoginPage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(
-              Icons.account_circle,
-              size: 90,
-              color: Colors.indigo,
-            ),
+            const Icon(Icons.account_circle, size: 90, color: Colors.indigo),
             const SizedBox(height: 24),
-
             TextField(
               controller: usernameController,
               decoration: const InputDecoration(
@@ -89,9 +84,7 @@ class _LoginPageState extends State<LoginPage> {
                 prefixIcon: Icon(Icons.person),
               ),
             ),
-
             const SizedBox(height: 16),
-
             TextField(
               controller: passwordController,
               obscureText: true,
@@ -101,9 +94,7 @@ class _LoginPageState extends State<LoginPage> {
                 prefixIcon: Icon(Icons.lock),
               ),
             ),
-
             const SizedBox(height: 24),
-
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(

@@ -1,5 +1,5 @@
-
 import 'dart:convert';
+
 import 'package:http/http.dart' as http;
 
 class ApiService {
@@ -10,19 +10,16 @@ class ApiService {
   static String? token;
 
   static Map<String, String> get headers => {
-        'Content-Type': 'application/json',
-        if (token != null) 'Authorization': 'Token $token',
-      };
+    'Content-Type': 'application/json',
+    if (token != null) 'Authorization': 'Token $token',
+  };
 
   // LOGIN
   static Future<bool> login(String username, String password) async {
     final response = await http.post(
       Uri.parse('$baseUrl/auth/token/'),
       headers: {'Content-Type': 'application/json'},
-      body: jsonEncode({
-        'username': username,
-        'password': password,
-      }),
+      body: jsonEncode({'username': username, 'password': password}),
     );
 
     if (response.statusCode == 200) {
@@ -82,10 +79,7 @@ class ApiService {
   // LOGOUT
   static Future<void> logout() async {
     if (token != null) {
-      await http.post(
-        Uri.parse('$baseUrl/auth/logout/'),
-        headers: headers,
-      );
+      await http.post(Uri.parse('$baseUrl/auth/logout/'), headers: headers);
     }
 
     token = null;
