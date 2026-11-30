@@ -1,14 +1,10 @@
-
 import 'package:flutter/material.dart';
 import 'package:myportofolio_mobile/models/skill.dart';
 
 class SkillDetailScreen extends StatelessWidget {
   final Skill skill;
 
-  const SkillDetailScreen({
-    super.key,
-    required this.skill,
-  });
+  const SkillDetailScreen({super.key, required this.skill});
 
   Widget buildDetail(String label, String value) {
     return Padding(

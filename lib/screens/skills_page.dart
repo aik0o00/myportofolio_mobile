@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:myportofolio_mobile/models/skill.dart';
@@ -35,9 +34,7 @@ class _SkillsPageState extends State<SkillsPage> {
   Future<void> openAddForm() async {
     final result = await Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (context) => const SkillFormPage(),
-      ),
+      MaterialPageRoute(builder: (context) => const SkillFormPage()),
     );
 
     if (result == true && mounted) {
@@ -57,9 +54,7 @@ class _SkillsPageState extends State<SkillsPage> {
         future: skillsFuture,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
+            return const Center(child: CircularProgressIndicator());
           }
 
           if (snapshot.hasError) {
@@ -87,9 +82,7 @@ class _SkillsPageState extends State<SkillsPage> {
                 physics: const AlwaysScrollableScrollPhysics(),
                 children: const [
                   SizedBox(height: 250),
-                  Center(
-                    child: Text('Belum ada Skills.'),
-                  ),
+                  Center(child: Text('Belum ada Skills.')),
                 ],
               ),
             );
@@ -111,9 +104,7 @@ class _SkillsPageState extends State<SkillsPage> {
                   child: ListTile(
                     title: Text(
                       skill.name,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                     subtitle: Text(
                       '${skill.category} • ${skill.level}\n'
@@ -124,9 +115,7 @@ class _SkillsPageState extends State<SkillsPage> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => SkillDetailScreen(
-                            skill: skill,
-                          ),
+                          builder: (context) => SkillDetailScreen(skill: skill),
                         ),
                       );
                     },

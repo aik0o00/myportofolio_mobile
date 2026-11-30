@@ -61,9 +61,7 @@ class LeftDrawer extends StatelessWidget {
               Navigator.pop(context);
               Navigator.push(
                 context,
-                MaterialPageRoute(
-                  builder: (context) => const SkillsPage(),
-                ),
+                MaterialPageRoute(builder: (context) => const SkillsPage()),
               );
             },
           ),
