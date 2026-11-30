@@ -1,5 +1,7 @@
 # myportofolio_mobile
 
+[![CI](https://github.com/aik0o00/myportofolio_mobile/actions/workflows/main.yaml/badge.svg?branch=main)](https://github.com/aik0o00/myportofolio_mobile/actions/workflows/main.yaml)
+
 A new Flutter project.
 
 ## Getting Started
