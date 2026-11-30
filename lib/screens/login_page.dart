@@ -1,8 +1,8 @@
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import 'package:myportofolio_mobile/services/api_service.dart';
-import 'package:myportofolio_mobile/providers/skill_provider.dart';
+import 'package:myportofolio_mobile/services/auth_state.dart';
 import 'package:myportofolio_mobile/screens/menu.dart';
 
 class LoginPage extends StatefulWidget {
@@ -22,31 +22,23 @@ class _LoginPageState extends State<LoginPage> {
     setState(() => isLoading = true);
 
     try {
-      final success = await ApiService.login(
+      await context.read<AuthState>().login(
         usernameController.text.trim(),
         passwordController.text,
       );
 
       if (!mounted) return;
 
-      if (success && ApiService.token != null) {
-        // Mengirim token login ke SkillProvider.
-        context.read<SkillProvider>().setToken(ApiService.token!);
-
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (context) => MyHomePage()),
-        );
-      } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Username atau password salah!')),
-        );
-      }
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => const MyHomePage()),
+      );
     } catch (e) {
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('Login gagal: $e')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Login gagal: $e')),
+      );
     } finally {
       if (mounted) {
         setState(() => isLoading = false);

@@ -4,7 +4,7 @@ import 'package:http/http.dart' as http;
 
 class ApiService {
   // Untuk Flutter Web / Chrome di komputer yang sama dengan Django.
-  static const String baseUrl = 'http://127.0.0.1:8000/api/v1';
+  static const String baseUrl = 'http://127.0.0.1:8001/api/v1';
 
   // Token disimpan selama aplikasi berjalan.
   static String? token;

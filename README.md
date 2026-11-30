@@ -61,3 +61,18 @@ Hot restart berbeda dari hot reload karena aplikasi dimulai ulang dan state apli
 3. Tata letak formulir dibuat agar pengguna lebih mudah mengisi setiap input. Padding digunakan untuk memberikan jarak antarwidget agar tampilannya tidak terlalu rapat, sedangkan SizedBox digunakan untuk memberikan jarak tambahan. SingleChildScrollView digunakan agar halaman bisa digulir ketika isi formulir terlalu panjang atau layar terlalu kecil, sehingga semua input dan tombol Save tetap bisa diakses.
 
 4. GlobalKey<FormState> digunakan untuk mengakses Form dan menjalankan validasi. Validator berfungsi memeriksa apakah input yang dimasukkan sudah sesuai, sedangkan validate() digunakan untuk menjalankan semua validasi ketika tombol Save ditekan. Contohnya, input yang hanya berisi spasi akan ditolak karena dianggap kosong setelah menggunakan trim(). Pemilihan jenis input saja belum cukup untuk memastikan data yang dimasukkan benar, karena pengguna masih bisa mengisi data kosong atau tidak sesuai. Oleh karena itu, validasi diperlukan agar data yang dimasukkan memenuhi ketentuan.
+
+### Tugas 9
+
+1. @JsonSerializable(fieldRename: FieldRename.snake) digunakan untuk mengubah nama field Dart menjadi format snake_case agar sesuai dengan JSON dari Django. @JsonKey(includeToJson: false) digunakan agar field seperti id yang dibuat oleh server tidak ikut dikirim saat POST. Pendekatan ini mencegah kesalahan format nama field dan pengiriman ID yang tidak seharusnya dibuat oleh aplikasi.
+
+2. Future diinisialisasi dalam initState() agar permintaan API tidak dijalankan berulang kali setiap kali build() dipanggil. ApiException digunakan agar error HTTP dapat ditangani dengan jelas, misalnya menampilkan pesan error atau meminta pengguna login kembali.
+
+3. SessionAuthentication menggunakan session dan cookie, sedangkan TokenAuthentication menggunakan token untuk mengidentifikasi pengguna. Aplikasi Flutter menggunakan TokenAuthentication karena lebih sesuai untuk komunikasi API dari aplikasi mobile. SessionAuthentication tetap diaktifkan agar autentikasi pada website Django tetap dapat digunakan.
+
+4. Job build menggunakan very_good_workflows untuk menjalankan pemeriksaan seperti formatting, analysis, testing, dan pemeriksaan kualitas kode. Job build_apk bertugas membangun APK release dan mengunggahnya sebagai artefak app-release-apk. File *.g.dart diabaikan Git karena dapat dihasilkan kembali menggunakan build_runner, sedangkan CI menjalankan proses tersebut sebelum melakukan build.
+
+
+AI DISCLOSURE
+Tools: ChatGPT
+Saya menggunakan bantuan generative AI seperti ChatGPT untuk membantu memahami konsep integrasi Flutter dengan Django REST Framework, implementasi model JSON, autentikasi Token, pengiriman data melalui API, debugging, serta pemeriksaan kelengkapan CI/CD
